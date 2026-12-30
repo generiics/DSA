@@ -3,21 +3,28 @@ class Solution {
         int n=isConnected.length;
         boolean[] vis=new boolean[n];
         int count=0;
-        ArrayList<Integer> list=new ArrayList<>();
+
         for(int i=0;i<n;i++){
             if(!vis[i]){
+                bfs(i,isConnected,vis);
                 count++;
-                dfs(i,vis,isConnected);
             }
         }
         return count;
     }
-    public void dfs(int node,boolean[] vis,int[][] isConnected){
-        vis[node]=true;
+    public void bfs(int start,int[][] isConnected,boolean[] vis){
+        Queue<Integer> q=new LinkedList<>();
+        q.add(start);
+        vis[start]=true;
 
-        for(int j=0;j<isConnected.length;j++){
-            if(isConnected[node][j]==1 && !vis[j]){
-                dfs(j,vis,isConnected);
+        while(!q.isEmpty()){
+            int node=q.poll();
+
+            for(int j=0;j<isConnected.length;j++){
+                if(isConnected[node][j]==1 && !vis[j]){
+                    vis[j]=true;
+                    q.add(j);
+                }
             }
         }
     }
